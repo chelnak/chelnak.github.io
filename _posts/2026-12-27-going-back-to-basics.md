@@ -20,7 +20,7 @@ Which probably goes some way towards explaining why I was sitting in a pub worki
 
 <!--more-->
 
-The book was *Understanding Binary Numbers* by Eric Sakk. It's a fairly short read and covers binary, octal and hex.
+The book was [*Understanding Binary Numbers*](https://books.google.com/books/about/Understanding_Binary_Numbers.html?id=doB3uQEACAAJ) by [Eric Sakk](https://www.morgan.edu/computer-science/faculty-and-staff/eric-sakk). It's a fairly short read and covers binary, octal and hex.
 
 Whilst reading it I got thinking about this line of code from [Interacting with a virtual CPU]({% post_url 2026-10-09-interacting-with-a-virtual-cpu %}).
 
