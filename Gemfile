@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
-# Match GitHub Pages' supported Jekyll and plugin versions.
-gem "github-pages", "= 232", group: :jekyll_plugins
+# Pin the local Pages bundle independently of GitHub's hosted builder.
+gem "github-pages", "= 233", group: :jekyll_plugins
 
 group :development do
   gem "webrick", "~> 1.9"
