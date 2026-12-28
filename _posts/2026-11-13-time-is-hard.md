@@ -1,7 +1,9 @@
 ---
 title: Time is hard
+description: "Why a Linux guest sometimes hung after a VM snapshot restore, and how a lost timer wakeup left a virtual CPU waiting for an interrupt."
 date: 2026-11-13T09:00:00+00:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/11/time-is-hard.html
 categories:

@@ -1,7 +1,9 @@
 ---
 title: Everything has a security descriptor
+description: "How Windows protects processes and other objects with security descriptors, and why reading an executable differs from reading a running process’s memory."
 date: 2026-11-04T09:00:00+00:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/11/everything-has-a-security-descriptor.html
 categories:

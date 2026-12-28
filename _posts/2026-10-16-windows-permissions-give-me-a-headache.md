@@ -1,7 +1,9 @@
 ---
 title: Windows permissions give me a headache
+description: "How Windows checks a request to open a file against its discretionary access control list (DACL), and why the order of allow and deny entries matters."
 date: 2026-10-16T09:00:00+01:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/windows-permissions-give-me-a-headache.html
 categories:

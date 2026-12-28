@@ -1,0 +1,21 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ '/#craig-gumbley' | absolute_url | jsonify }},
+  "name": {{ site.author | jsonify }},
+  "alternateName": {{ site.github_username | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "image": {{ '/assets/images/chelnak.jpg' | absolute_url | jsonify }},
+  "jobTitle": "Software Engineer",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Docker",
+    "url": "https://www.docker.com/"
+  },
+  "sameAs": [
+    {{ site.github_username | prepend: 'https://github.com/' | jsonify }},
+    {{ site.social_links.linkedin | prepend: 'https://www.linkedin.com/in/' | append: '/' | jsonify }}
+  ]
+}
+</script>

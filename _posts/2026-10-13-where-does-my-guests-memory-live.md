@@ -1,7 +1,9 @@
 ---
 title: Where does my guest's memory actually live?
+description: "How Windows Hypervisor Platform maps guest physical addresses to memory in the host process, with a Rust example."
 date: 2026-10-13T09:00:00+01:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/2026-10-16-where-does-my-guests-memory-live.html
 categories:

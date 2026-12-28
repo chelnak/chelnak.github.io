@@ -9,7 +9,7 @@ if (blocks.length) {
       'https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.esm.min.mjs'
     );
     await document.fonts.ready;
-    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+
     const diagrams = [...blocks].map(code => ({
       source: code.textContent,
       element: code.closest('pre')
@@ -18,7 +18,7 @@ if (blocks.length) {
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        theme: preference.matches ? 'dark' : 'default'
+        theme: document.documentElement.dataset.bsTheme === 'dark' ? 'dark' : 'default'
       });
       for (const [index, entry] of diagrams.entries()) {
         try {
@@ -34,11 +34,11 @@ if (blocks.length) {
         }
       }
     }
-    // Serialize renders when the system theme changes during rendering.
+    // Serialize renders when the site theme changes during rendering.
     let pending = renderDiagrams();
-    preference.addEventListener('change', () => {
+    new MutationObserver(() => {
       pending = pending.then(renderDiagrams);
-    });
+    }).observe(document.documentElement, { attributeFilter: ['data-bs-theme'] });
     await pending;
   } catch (error) {
     console.error('Could not load Mermaid:', error);

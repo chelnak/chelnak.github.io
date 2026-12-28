@@ -11,7 +11,7 @@ layout: default
         {{ page.date | date: date_format }}
       </time>
       {%- if page.author -%}
-        • {{ page.author }}
+        • {{ page.byline | default: page.author }}
       {%- endif -%}
     </p>
   </header>

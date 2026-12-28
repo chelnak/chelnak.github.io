@@ -5,7 +5,7 @@
 @import "syntax-highlighting";
 @import "custom";
 
-body { font-size: 0.9375rem; }
+
 
 .post-content {
   h2 { font-size: 1.5rem; }
@@ -43,9 +43,9 @@ body { font-size: 0.9375rem; }
 }
 
 .page-content {
-  max-width: 1140px;
+  overflow-wrap: anywhere;
   img { max-width: 100%; height: auto; }
-  a { color: var(--bs-body-color); }
+  iframe, video { max-width: 100%; }
   pre { overflow-x: auto; padding: 0.75rem; }
   .mermaid-diagram {
     overflow-x: auto;
@@ -55,21 +55,7 @@ body { font-size: 0.9375rem; }
   }
 }
 
-/* Preserve the site's dark pagination buttons. */
-.pagination {
-  --bs-pagination-color: #fff;
-  --bs-pagination-bg: #2c3e50;
-  --bs-pagination-border-color: #2c3e50;
-  --bs-pagination-hover-color: #fff;
-  --bs-pagination-hover-bg: #1a252f;
-  --bs-pagination-disabled-color: #ecf0f1;
-  --bs-pagination-disabled-bg: #597ea2;
-}
-.page-content .page-link { color: var(--bs-pagination-color); }
-
 [data-bs-theme="dark"] {
-  .grey { color: var(--bs-secondary-color); }
-  .card.border-light { border-color: var(--bs-border-color) !important; }
   .page-content pre {
     color: #e6edf3;
     background-color: #161b22;
@@ -86,4 +72,102 @@ body { font-size: 0.9375rem; }
     .err, .gd { color: #ffdcd7; background-color: #67060c; }
     .gi { color: #aff5b4; background-color: #033a16; }
   }
+}
+
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 -8px;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+}
+#theme-toggle:hover { background: rgba(128, 148, 162, .18); }
+html[data-bs-theme="light"] #theme-toggle .sun,
+html[data-bs-theme="dark"] #theme-toggle .moon { display: none; }
+
+:root {
+  --paper: #fbfbfa;
+  --ink: #243344;
+  --link: #146399;
+  --muted: #536477;
+  --rule: #d9dfe3;
+}
+html[data-bs-theme="dark"] {
+  --paper: #17212b;
+  --ink: #e3e8ec;
+  --link: #8ed7c5;
+  --muted: #b1bdc8;
+  --rule: #35434d;
+}
+body {
+  max-width: 760px;
+  margin: auto;
+  padding: 0 26px 60px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 system-ui, sans-serif;
+}
+a, a:hover { color: var(--link); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+h1 { font: 700 2em/1.2 system-ui, sans-serif; letter-spacing: -.035em; margin: 0 0 12px; }
+h1, h2, h3, h4, h5, h6 { color: inherit; }
+p { margin: 1em 0; }
+.site-nav, .profile-links, .latest header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+}
+.site-nav {
+  padding: 23px 0;
+  margin-bottom: 54px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand, .brand:hover { margin-right: auto; font: 700 18px monospace; color: inherit; }
+.site-nav a, .profile-links a, .post-row a { text-decoration: none; }
+a:hover, .site-nav a[aria-current] { text-decoration: underline; }
+.site-nav a[aria-current] { text-underline-offset: 7px; }
+.profile {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  column-gap: 24px;
+  margin-bottom: 30px;
+}
+.profile img { grid-row: 1 / 3; width: 100%; border-radius: 5px; }
+.profile h1 { align-self: end; margin: 0; }
+.profile-links { align-self: start; margin-top: 6px; flex-wrap: wrap; }
+.latest header {
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 30px 0 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+.latest h2 { font: 600 20px system-ui; margin: 0; }
+.month { font: 600 15px system-ui; color: var(--muted); margin: 30px 0 6px; }
+.post-row {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.post-row time { font: 14px monospace; min-width: 22px; color: var(--muted); }
+.latest .post-row { font-size: 16px; }
+.latest time { min-width: 100px; }
+@media (max-width: 680px) {
+  body { padding: 0 20px 40px; font-size: 16px; }
+  .site-nav { padding: 18px 0; margin-bottom: 30px; font-size: 14px; }
+  .brand { font-size: 16px; }
+  h1 { font-size: 1.48em; }
+  .profile { grid-template-columns: 70px 1fr; column-gap: 14px; margin-bottom: 24px; }
+  .profile-links { gap: 14px; }
+}
+@media (max-width: 480px) {
+  .latest .post-row { flex-direction: column; gap: 3px; padding: 10px 0; }
+  .latest time { font-size: 13px; }
 }

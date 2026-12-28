@@ -1,0 +1,15 @@
+---
+layout: default
+title: Posts
+---
+
+<h1>Posts</h1>
+{% assign date_format = "%d" %}
+{% for post in site.posts %}
+  {% assign month = post.date | date: "%B %Y" %}
+  {% if month != previous_month %}
+    <h2 class="month">{{ month }}</h2>
+    {% assign previous_month = month %}
+  {% endif %}
+  {% include post-row.html %}
+{% endfor %}

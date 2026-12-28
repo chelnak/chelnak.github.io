@@ -1,7 +1,9 @@
 ---
 title: Where did these folder permissions come from?
+description: "Use PowerShell to trace inherited Windows permissions, see which entries apply to files and folders, and explore what happens when inheritance is disabled."
 date: 2026-10-30T09:00:00+00:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/where-folder-permissions-come-from.html
 categories:

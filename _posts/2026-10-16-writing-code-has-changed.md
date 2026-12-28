@@ -1,7 +1,9 @@
 ---
 title: Writing code has changed
+description: "Coding agents let me try more ideas at once. What happens when several of them need code reviews, answers and decisions at the same time?"
 date: 2026-10-16T09:00:00+01:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/writing-code-has-changed.html
 categories:

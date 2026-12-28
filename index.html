@@ -1,72 +1,33 @@
 ---
 layout: default
+title: Craig Gumbley
 ---
 
-<div>
+<header class="profile">
+  <img src="{{ '/assets/images/chelnak.jpg' | relative_url }}" alt="" width="94" height="94">
+  <h1>{{ site.author | escape }}</h1>
+  <div class="profile-links">
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.social_links.linkedin }}/">LinkedIn</a>
+  </div>
+</header>
 
-    {%- if page.title -%}
-    <header>
-        <h1>{{ page.title }}</h1>
-    </header>
-    {%- endif -%}
+<p>I'm a software engineer at <a href="https://www.docker.com/">Docker</a>.
+  I spend most of my time thinking about virtualisation, containerisation and how to run AI agents safely and efficiently.
+  These days that means working on <a href="https://www.docker.com/blog/docker-vmm-public-beta/">Docker VMM</a>,
+  <a href="https://www.docker.com/products/docker-sandboxes/">Docker Sandboxes</a> and
+  <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>.</p>
 
-    {% if paginator.total_pages > 1 %}
+<p>This is where I write about things I find interesting, problems I've had to solve
+  and the occasional rabbit hole I've fallen down.</p>
 
-        {%- if site.posts.size > 0 -%}
-        <ul class="list-unstyled">
-            {% for post in paginator.posts%}
-            <li>
-                
-                <div class="card border-light mb-3">
-                        <div class="card-header">
-                            <a class="h4" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-                        </div>
-                        <div class="card-body">
-      
-                            <div class="card-text">{{ post.excerpt }}</div>
-
-                            <a class="text-muted card-text" href="{{ post.url | relative_url }}">
-                                [read more]
-                            </a>
-                        </div>
-                        <div class="card-footer text-muted">
-                            {%- assign date_format = "%b %-d, %Y" -%}
-                            {{ post.date | date: date_format }}
-                        </div>
-                </div>
-
-            </li>
-            {%- endfor -%}
-        </ul>
-
-        {%- endif -%}
-
-    {%- endif -%}
-
-    <!-- Pagination links -->
-    <ul class="pagination">
-        {% if paginator.previous_page %}
-            <li class="page-item">
-                <a class="page-link" href="{{ paginator.previous_page_path | relative_url }}">Previous</a>
-            </li>
-        {% else %} 
-            <li class="page-item disabled">
-                <span class="page-link" aria-disabled="true">Previous</span>
-            </li>
-        {% endif %} 
-        
-        <!-- <span class="page_number ">
-            {{ paginator.page }} of {{ paginator.total_pages }}
-        </span> -->
-
-        {% if paginator.next_page %}
-            <li class="page-item">
-                <a class="page-link" href="{{ paginator.next_page_path | relative_url }}">Next</a>
-            </li>
-        {% else %}
-            <li class="page-item disabled">
-                <span class="page-link" aria-disabled="true">Next</span>
-            </li>
-        {% endif %}
-    </ul>
-</div>
+<section class="latest">
+  <header>
+    <h2>Latest posts</h2>
+    <a href="{{ '/posts/' | relative_url }}">All posts →</a>
+  </header>
+  {% assign date_format = "%d %b %Y" %}
+  {% for post in site.posts limit:5 %}
+    {% include post-row.html %}
+  {% endfor %}
+</section>

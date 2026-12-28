@@ -1,7 +1,9 @@
 ---
 title: Bring back one-pagers
+description: "Why a one-page design document still helps engineers decide what matters, who the audience is and what to leave out when writing with AI agents."
 date: 2026-10-27
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/bring-back-one-pagers.html
 categories:

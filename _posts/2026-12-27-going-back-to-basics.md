@@ -1,7 +1,9 @@
 ---
 title: Going back to basics
+description: "What does 0x009B mean? A look at binary and hexadecimal through the bits that describe a virtual CPU’s code segment."
 date: 2026-12-27
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/12/going-back-to-basics.html
 categories:

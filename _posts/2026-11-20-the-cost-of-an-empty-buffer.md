@@ -1,7 +1,9 @@
 ---
 title: The cost of an empty buffer
+description: "How a 4 KiB buffer increased the size of every Rust enum value in Docker VMM’s VHDX replay plan, and what changed when we moved it to the heap."
 date: 2026-11-20T09:00:00+00:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/11/the-cost-of-an-empty-buffer.html
 categories:

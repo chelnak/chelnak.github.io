@@ -1,7 +1,9 @@
 ---
 title: Interacting with a Virtual CPU
+description: "Run guest instructions on a virtual CPU in Rust using Windows Hypervisor Platform, from setting the initial register state to handling VM exits."
 date: 2026-10-09T09:00:00+01:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/interacting-with-a-virtual-cpu.html
 categories:

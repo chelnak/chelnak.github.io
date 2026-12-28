@@ -1,7 +1,9 @@
 ---
 title: "The memory that wouldn't come back"
+description: "Tracing a virtio-fs memory leak in Docker VMM to inode references the server kept for directory entries that never reached the guest."
 date: 2026-10-23T09:00:00+01:00
-author: Craig
+author: Craig Gumbley
+byline: Craig
 layout: post
 permalink: /2026/10/the-memory-that-wouldnt-come-back.html
 categories:

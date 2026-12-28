@@ -1,0 +1,4 @@
+<div class="post-row">
+  <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: date_format }}</time>
+  <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+</div>
